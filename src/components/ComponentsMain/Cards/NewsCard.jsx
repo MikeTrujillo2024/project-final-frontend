@@ -24,24 +24,30 @@ export default function NewsCard({
       .trim();
   };
   return (
-    <article className={isSaved ? "section__card" : "cards__card"}>
-      <div className={isSavedPage ? "section__wrapper" : "cards__wrapper"}>
+    <article className="cards__card">
+      <div className={isSavedPage ? "cards__wrapper_saved" : "cards__wrapper"}>
         {isSavedPage ? (
           <>
-            <div className="section__wrapper-tag">
-              <span className="section__tag">{article.keyword}</span>
+            <div className="cards__tag">
+              <span className="cards__tag-text">{article.keyword}</span>
             </div>
-            <div className="section__wrapper-trash">
+            <div className="cards__wrapper-trash">
               <button
-                className="section__button-save"
+                type="button"
+                aria-label="Eliminar artículo"
+                className="cards__button-remove"
                 onClick={() => onRemove(article)}
               ></button>
-              <span className="section__tooltip">Eliminar</span>
+              <span className="cards__tooltip cards__tooltip_saved">
+                Eliminar
+              </span>
             </div>
           </>
         ) : (
           <>
             <button
+              type="button"
+              aria-label="Guardar artículo"
               className={`cards__button-save ${isSaved ? "cards__button-save_active" : ""}`}
               onClick={() => isLoggedIn && onSave(article)}
             ></button>
@@ -51,23 +57,26 @@ export default function NewsCard({
           </>
         )}
       </div>
-      <a href={article.url || article.link} target="_blank" className="cards__link-image" rel="noopener noreferrer">
+      <a
+        href={article.url || article.link}
+        target="_blank"
+        className="cards__link-image"
+        rel="noopener noreferrer"
+      >
         <img
           src={article.urlToImage || article.image || NotAviable}
           alt={article.title}
-          className={isSaved ? "section__img" : "cards__img"}
+          className="cards__img"
         />
-        <div className={isSaved ? "section__info" : "cards__info"}>
-          <time className={isSaved ? "section__date" : "cards__date"}>
+        <div className="cards__info">
+          <time className="cards__date">
             {formataDate(article.publishedAt || article.date)}
           </time>
-          <h3 className={isSaved ? "section__title-info" : "cards__title-info"}>
-            {article.title}
-          </h3>
-          <p className={isSaved ? "section__detail" : "cards__detail"}>
+          <h3 className="cards__title-info">{article.title}</h3>
+          <p className="cards__detail">
             {cleanText(article.description || article.text || "")}
           </p>
-          <p className={isSaved ? "section__footer" : "cards__footer"}>
+          <p className="cards__footer">
             {article.source.name || article.source}
           </p>
         </div>

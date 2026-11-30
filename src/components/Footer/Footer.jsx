@@ -7,8 +7,8 @@ export default function Footer() {
       <p className="footer__copyright">
         &copy; 2026 Supersite, Powered by News API
       </p>
-      <nav className="footer__redesSociales">
-        <ul className="footer__redesSociales-lista">
+      <nav className="footer__social">
+        <ul className="footer__social-lista">
           <li>
             <Link to="/" className="footer__link">Inicio</Link>
           </li>
@@ -32,7 +32,7 @@ export default function Footer() {
               <img
                 src={Facebook}
                 alt="imagen facebook"
-                className="footer__redesSociales-img"
+                className="footer__social-img"
               />
             </a>
           </li>
@@ -46,7 +46,7 @@ export default function Footer() {
               <img
                 src={Github}
                 alt="imagen github"
-                className="footer__redesSociales-img"
+                className="footer__social-img"
               />
             </a>
           </li>

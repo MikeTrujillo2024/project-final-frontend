@@ -7,11 +7,13 @@ function SavedNews({ savedArticles, handleRemoveArticle, setSavedArticles }) {
   return (
     <>
       <Header setSavedArticles={setSavedArticles} />
-      <SavedNewHeader savedArticles={savedArticles} />
-      <SavedNewsCards
-        savedArticles={savedArticles}
-        handleRemoveArticle={handleRemoveArticle}
-      />
+      <main>
+        <SavedNewHeader savedArticles={savedArticles} />
+        <SavedNewsCards
+          savedArticles={savedArticles}
+          handleRemoveArticle={handleRemoveArticle}
+        />
+      </main>
       <Footer />
     </>
   );

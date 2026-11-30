@@ -1,4 +1,4 @@
-.not__found {
+.not-found {
     width: 100%;
     display: flex;
     justify-content: center;
@@ -9,7 +9,7 @@
     background: #f9fafa
 }
 
-.not__found-title {
+.not-found__title {
     width: 356px;
     height: 30px;
     font-family: "Roboto", Arial, sans-serif;
@@ -19,13 +19,12 @@
     text-align: center;
 }
 
-.not__found-description {
+.not-found__description {
     width: 356px;
     height: 48px;
     font-size: 18px;
     font-family: "Roboto", Arial, sans-serif;
     font-weight: 400;
     line-height: 18px;
-    line-height: 24px;
     text-align: center;
 }

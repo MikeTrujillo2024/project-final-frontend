@@ -114,19 +114,19 @@
     line-height: 100%;
 }
 
-.inputs_span{
+.popup__form-error{
     margin-top: 0;
     margin-bottom: 0;
-    font-size: medium;
+    font-size: 14px;
 }
 
-.form__input-error_active {
+.popup__form-error_visible {
   color: #f00;
   font-size: 14px;
   border-bottom: none;
 }
 
-.popup__tootlstip{
+.popup__tooltip{
     width: 220px;
     position: absolute;
     left: 40%;

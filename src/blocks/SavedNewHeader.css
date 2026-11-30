@@ -1,5 +1,6 @@
 .section {
-    width: 1440px;
+    width: 100%;
+max-width: 1440px;
     height: 300px;
     padding: 0 0 0 104px;
     box-sizing: border-box;
@@ -42,6 +43,25 @@
 
 .section__keyWord>strong {
     padding: 0 0 0 10px;
+}
+
+@media screen and (max-width: 768px) {
+    .section {
+        width: 100%;
+        padding: 0 40px;
+    }
+
+    .section__wrapp {
+        width: 100%;
+    }
+
+    .section__articles {
+        width: 100%;
+    }
+
+    .cards_saved {
+    padding: 0 40px;
+}
 }
 
 @media screen and (max-width: 480px) {

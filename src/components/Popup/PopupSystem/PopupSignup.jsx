@@ -67,7 +67,7 @@ export default function PopupSignup({ onSign, onSuccess, onError }) {
 
     if (email === "valid" && password === "valid" && name === "valid") {
       try {
-        const response = await register({
+        await register({
           name: data.nameUser,
           email: data.email,
           password: data.password,
@@ -100,9 +100,9 @@ export default function PopupSignup({ onSign, onSuccess, onError }) {
             placeholder="Introduce tu correo electrónico"
             required
           />
-          <span className="inputs_span form__input-error_active">{`${errorEmail}`}</span>
+          <span className="popup__form-error popup__form-error_visible">{`${errorEmail}`}</span>
           {registerError && (
-            <span className="inputs_span form__input-error_active">
+            <span className="popup__form-error popup__form-error_visible">
               {registerError}
             </span>
           )}
@@ -124,9 +124,9 @@ export default function PopupSignup({ onSign, onSuccess, onError }) {
             placeholder="Introduce tu contraseña"
             required
           />
-          <span className="inputs_span form__input-error_active">{`${errorPass}`}</span>
+          <span className="popup__form-error popup__form-error_visible">{`${errorPass}`}</span>
           {showPassInfo && (
-            <div className="popup__tootlstip">
+            <div className="popup__tooltip">
               <p>La contraseña debe contener:</p>
               <ul>
                 <li>Mínimo 8 caracteres.</li>
@@ -151,7 +151,7 @@ export default function PopupSignup({ onSign, onSuccess, onError }) {
             placeholder="Introduce tu nombre de usuario"
             required
           />
-          <span className="inputs_span form__input-error_active">{`${errorName}`}</span>
+          <span className="popup__form-error popup__form-error_visible">{`${errorName}`}</span>
         </div>
         <div className="popup__button">
           <button

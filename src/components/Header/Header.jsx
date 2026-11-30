@@ -2,9 +2,8 @@ import { useContext, useState } from "react";
 import { useNavigate, Link, useLocation } from "react-router-dom";
 import CurrentUserContext from "../../contexts/CurrentUserContext";
 import { removeToken } from "../../utils/token";
-import Popup from "../Popup/Popup";
 
-export default function Header({ popup, onOpenPopup, sigInPopup, closePopup, setSavedArticles }) {
+export default function Header({ onOpenPopup, sigInPopup, setSavedArticles }) {
   const { isLoggedIn, setIsLoggedIn, user, setUser } = useContext(CurrentUserContext);
   // menu Movil
   const [isMenuOpen, setisMenuOpen] = useState(false);
@@ -24,22 +23,29 @@ export default function Header({ popup, onOpenPopup, sigInPopup, closePopup, set
   
   return (
     <header
-      className={`header ${isMenuOpen ? "hader__active" : ""}  ${isSavedNews ? "header_saved-news header__news" : ""}`}
+      className={`header ${isMenuOpen ? "header_active" : ""}  ${isSavedNews ? "header_theme_saved-news header__news" : ""}`}
     >
-      <Link to="/" className={`header__logo ${isMenuOpen ? "header__words-white" : ""} `}>NewsExplorer</Link>
+      <Link
+        to="/"
+        className={`header__logo ${isMenuOpen ? "header__words-white" : ""} `}
+      >
+        NewsExplorer
+      </Link>
       <button
         className="header__button-movil"
+        aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+        aria-expanded={isMenuOpen}
         onClick={() => setisMenuOpen(!isMenuOpen)}
       >
-        <i
-          className={`header__menu-barraOne  ${isMenuOpen ? "header__menu-barraOne--active " : "header__active_movil"} ${!isSavedNews ? "header__savedNone" : ""}`}
-        ></i>
-        <i
-          className={`header__menu-barraTwo  ${isMenuOpen ? "header__menu-barraTwo--active" : "header__active_movil"}  ${!isSavedNews ? "header__savedNone" : ""}`}
-        ></i>
+        <span
+          className={`header__menu-line  ${isMenuOpen ? "header__menu-line_active header__menu-line_first " : "header__menu-line_dark"} ${!isSavedNews ? "header__menu-line_light" : ""}`}
+        ></span>
+        <span
+          className={`header__menu-line  ${isMenuOpen ? "header__menu-line_active header__menu-line_second" : "header__menu-line_dark"}  ${!isSavedNews ? "header__menu-line_light" : ""}`}
+        ></span>
       </button>
       <nav className="header__navigation">
-        <Link 
+        <Link
           className={`header__link ${!isSavedNews ? "header__link_active " : "header__color"}`}
           to="/"
         >
@@ -71,18 +77,28 @@ export default function Header({ popup, onOpenPopup, sigInPopup, closePopup, set
         )}
       </nav>
       {isMenuOpen && (
-        <div className={`header__movil  ${isSavedNews ? "header_saved-news header__news" : ""}`}>
+        <div
+          className={`header__movil  ${isSavedNews ? "header_theme_saved-news header__news" : ""}`}
+        >
           <nav className="header__navigation-movil">
-            <Link className={`header__link ${!isSavedNews ? "header__link_active" : ""}`} to="/">
+            <Link
+              className={`header__link ${!isSavedNews ? "header__link_active" : ""}`}
+              to="/"
+            >
               Inicio
             </Link>
             {isLoggedIn && (
-              <> 
-                <Link className={`header__link ${isSavedNews ? "header__link_active" : ""}`} to="/saved-news">
+              <>
+                <Link
+                  className={`header__link ${isSavedNews ? "header__link_active" : ""}`}
+                  to="/saved-news"
+                >
                   Artículos guardados
                 </Link>
-                <button className="header__button header__button-user"
-                  onClick={logOut}>
+                <button
+                  className="header__button header__button-user"
+                  onClick={logOut}
+                >
                   {user}
                 </button>
               </>
@@ -97,11 +113,6 @@ export default function Header({ popup, onOpenPopup, sigInPopup, closePopup, set
             )}
           </nav>
         </div>
-      )}
-      {popup && (
-        <Popup title={popup.title} closePopup={closePopup}>
-          {popup.children}
-        </Popup>
       )}
     </header>
   );

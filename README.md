@@ -42,7 +42,6 @@ La aplicación cuenta con un sistema de registro y autenticación de usuarios, b
 
 ```text
 src/
-├── assets/
 ├── blocks/
 ├── components/
 │   ├── ComponentsMain/
@@ -64,7 +63,6 @@ src/
 ├── utils/
 │   ├── ArticlesApi.js
 │   ├── auth.js
-│   ├── MockArticles.js
 │   ├── NewsApi.js
 │   ├── token.js
 │   └── Validation.js
@@ -73,7 +71,6 @@ src/
 ├── index.css
 └── main.jsx
 ```
-
 ## Instalación
 
 1. Clonar el repositorio:

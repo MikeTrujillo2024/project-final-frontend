@@ -8,6 +8,7 @@ import SigIn from "../../components/Popup/PopupSystem/PopupSigin";
 import Signup from "../../components/Popup/PopupSystem/PopupSignup";
 import MessageSuccessPopup from "../../components/Popup/PopupSystem/PopupSuccessMessage";
 import MessageErrorPopup from "../../components/Popup/PopupSystem/PopupErrorMessage";
+import Popup from "../../components/Popup/Popup";
 
 function Main({
   savedArticles,
@@ -20,6 +21,7 @@ function Main({
   isLoading,
   error,
   onSearch,
+  searchId,
 }) {
   const [isPopupOpen, setIsPopupOpen] = useState(null);
   const [, setIsRegisterSuccess] = useState(false);
@@ -85,27 +87,35 @@ function Main({
   return (
     <>
       <Header
-        popup={isPopupOpen}
         onOpenPopup={handleOpenPopup} // abrir el popup
         sigInPopup={sigInPop}
-        closePopup={handleClosePopup}
         setSavedArticles={setSavedArticles}
       />
-
-      <SearchForm onSearch={onSearch} />
-      <NewsCardList
-        articles={articles}
-        savedArticles={savedArticles}
-        onSave={(article) =>
-          handleSaveArticle({ ...article, keyword: searchKeyword })
-        }
-        onRemove={handleRemoveArticle}
-        hasSearched={hasSearched}
-        isLoading={isLoading}
-        error={error}
-      />
-      <About />
+      <main>
+        <SearchForm onSearch={onSearch} />
+        <NewsCardList
+          searchId={searchId}
+          articles={articles}
+          savedArticles={savedArticles}
+          onSave={(article) =>
+            handleSaveArticle({ ...article, keyword: searchKeyword })
+          }
+          onRemove={handleRemoveArticle}
+          hasSearched={hasSearched}
+          isLoading={isLoading}
+          error={error}
+        />
+        <About />
+      </main>
       <Footer />
+      {isPopupOpen && (
+      <Popup
+        title={isPopupOpen.title}
+        closePopup={handleClosePopup}
+      >
+        {isPopupOpen.children}
+      </Popup>
+    )}
     </>
   );
 }

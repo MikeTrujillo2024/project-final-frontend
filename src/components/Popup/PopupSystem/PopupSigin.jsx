@@ -94,7 +94,7 @@ export default function PopupSigin({ onSignUp, onClose, setSavedArticles }) {
             placeholder="Introduce tu correo electrónico"
             required
           />
-          <span className="inputs_span form__input-error_active">{`${errorEmail}`}</span>
+          <span className="popup__form-error popup__form-error_visible">{`${errorEmail}`}</span>
         </div>
         <div className="popup__wrapper-formInput">
           <label className="popup__form-label" htmlFor="popup__sigin-password">
@@ -112,9 +112,9 @@ export default function PopupSigin({ onSignUp, onClose, setSavedArticles }) {
             placeholder="Introduce tu contraseña"
             required
           />
-          <span className="inputs_span form__input-error_active">{`${errorPassword}`}</span>
+          <span className="popup__form-error popup__form-error_visible">{`${errorPassword}`}</span>
           {showPassInfo && (
-            <div className="popup__tootlstip">
+            <div className="popup__tooltip">
               <p>La contraseña debe contener:</p>
               <ul>
                 <li>Mínimo 8 caracteres.</li>
@@ -126,7 +126,7 @@ export default function PopupSigin({ onSignUp, onClose, setSavedArticles }) {
           )}
         </div>
         {errorLoginData && (
-          <span className="inputs_span form__input-error_active">{`${errorLoginData}`}</span>
+          <span className="popup__form-error popup__form-error_visible">{`${errorLoginData}`}</span>
         )}
         <div className="popup__button">
           <button

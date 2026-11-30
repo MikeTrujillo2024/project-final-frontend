@@ -3,10 +3,10 @@ export default function SavedNewsCards({ savedArticles, handleRemoveArticle }) {
 
 
   return (
-    <section className="section__cards">
-      <div className="section__card-list">
+    <section className="cards cards_saved">
+      <div className="cards__card-list cards__card-list_saved">
         {savedArticles.length === 0 ? (
-          <p className="section__empty">
+          <p className="cards__empty">
             No has guardado ningún artículo todavía
           </p>
         ) : (

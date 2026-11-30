@@ -16,8 +16,8 @@ export default function SearchForm({ onSearch }) {
     onSearch(keyword);
   };
   return (
-    <div className="search">
-      <section className="search__wrap">
+    <section className="search">
+      <div className="search__wrap">
         <h1 className="search__text">¿Qué está pasando en el mundo?</h1>
         <p className="search__text--notice">
           Encuentra las últimas noticias sobre cualquier tema y guárdalas en tu
@@ -43,7 +43,7 @@ export default function SearchForm({ onSearch }) {
             </button>
           </form>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

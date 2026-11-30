@@ -1,5 +1,7 @@
 .cards {
+    width: 100%;
     max-width: 100%;
+    box-sizing: border-box;
     height: auto;
     min-height: 282px;
     display: flex;
@@ -9,8 +11,8 @@
     position: relative;
 }
 
-.cards__title {
-    width: 712px;
+.cards__title-wrapper {
+    width: 100%;
     height: 46px;
     display: flex;
     justify-content: flex-start;
@@ -21,7 +23,7 @@
 
 }
 
-.cards__title-huno {
+.cards__title {
     font-family: "Roboto Slab", "Times New Roman", serif;
     font-size: 40px;
     font-weight: 400;
@@ -33,21 +35,21 @@
     width: 100%;
     height: auto;
     display: grid;
-    grid-template-columns: repeat(3, 400px);
-    justify-content: space-between;
-    row-gap: 20px;
-    column-gap: 24px;
+    grid-template-columns: repeat(3,minmax(0, 1fr));
+    gap: 24px;
     margin-bottom: 32px;
 }
 
 .cards__card {
     width: 100%;
+    min-width: 0;
     max-width: 400px;
     height: 576px;
     background: #FFF;
     position: relative;
     z-index: 0;
     border-radius: 10px;
+    box-sizing: border-box;
 }
 
 .cards__wrapper {
@@ -147,7 +149,7 @@
 .cards__title-info {
     position: relative;
     top: 5px;
-    width: 352px;
+    width: 100%;
     height: 60px;
     font-family: "Roboto Slab", "Times New Roman", serif;
     font-weight: 400;
@@ -163,7 +165,7 @@
 .cards__detail {
     position: relative;
     top: 10px;
-    width: 352px;
+    width: 100%;
     height: 130px;
     font-family: "Roboto", Arial, sans-serif;
     font-size: 16px;
@@ -198,6 +200,7 @@
     margin-bottom: 40px;
 }
 
+
 .cards__button-more {
     width: 288px;
     border-radius: 80px;
@@ -211,13 +214,10 @@
 }
 
 
-
-
 .cards__button-more:hover {
     background-color: #E8E8E8;
     cursor: pointer
 }
-
 /* Tablet */
 @media screen and (max-width: 768px) {
     .cards {
@@ -225,17 +225,18 @@
         box-sizing: border-box;
     }
 
-    .cards__card-list {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
-    }
-
-    .cards__card {
-        width: 224px;
-        height: 420px;
-    }
-
+        .cards__card-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .cards__card {
+            width: 100%;
+            max-width: none;
+            min-width: 0;
+            height: 420px;
+            box-sizing: border-box;
+        }
     .cards__img {
         width: 100%;
         height: 150px;
@@ -340,12 +341,6 @@
         height: 24px;
     }
 
-    .cards__title {
-        width: 100%;
-
-
-    }
-
     .cards__title-info {
         width: 256px;
         height: 48px;
@@ -377,8 +372,7 @@
     .cards__button-more {
         width: 100%;
         max-width: 288px;
-        width: 100%;
-        max-width: 288px;
     }
+
 
 }

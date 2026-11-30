@@ -1,7 +1,7 @@
 .search {
     width: 100%;
     height: 576px;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("../images/fondoSearch.jpg");
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("../images/fondoSearch.webp");
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -16,11 +16,13 @@
     flex-direction: column;
     align-items: center;
     top: 160px;
+    height: auto;
 }
 
 .search__text {
-    width: 608px;
-    height: 128px;
+    width: 100%;
+    max-width: 608px;
+    height: auto;
     font-family: "Roboto Slab", serif;
     font-weight: 400;
     font-size: 60px;
@@ -29,7 +31,9 @@
 }
 
 .search__text--notice {
-    width: 608px;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
     font-family: "Roboto", sans-serif;
     font-weight: 400;
     font-size: 18px;
@@ -39,50 +43,52 @@
 }
 
 .search__form {
-    width: 608px;
+    width: 100%;
+    max-width: 608px;
     height: 64px;
-
+    box-sizing: border-box;
 }
 
 .search__form>form {
-    width: 100%;
-    height: 100%;
     display: flex;
     position: relative;
-
+    width: 100%;
+    height: 100%;
 }
 
 .search__input {
+    width: 100%;
     height: 100%;
+    box-sizing: border-box;
     border-radius: 50px;
-    padding: 0 190px 0 24px;
     border: none;
-    flex: 1;
+     padding: 0 180px 0 20px;
 }
 
 .search__input:focus-visible {
-  outline: none;
-  border-color: #2f71e5;
-  box-shadow: 0 0 0 2px rgba(47, 113, 229, 0.25);
+    outline: none;
+    border-color: #2f71e5;
+    box-shadow: 0 0 0 2px rgba(47, 113, 229, 0.25);
 }
 
-.search__form-error{
+.search__form-error {
     position: absolute;
     margin-top: 12%;
     font-size: 20px;
-     color: #e60707;
-     left: 10%;
+    color: #e60707;
+    left: 10%;
 }
+
 .search__button {
+    position: absolute;
     width: 168px;
     height: 64px;
     border-radius: 50px;
-    background: #2F71E5;
+    background: #2f72e5;
     color: #FFF;
     font-family: "Roboto", Arial, sans-serif;
     font-weight: 500;
     font-size: 18px;
-    position: absolute;
     right: 0;
     border: none;
 
@@ -136,7 +142,7 @@
     .search__button {
         width: 160px;
         height: 56px;
-        right: -30px;
+        right: 0px;
 
     }
 }
@@ -149,7 +155,7 @@
         font-weight: 400;
         font-size: 32px;
         line-height: 40px;
-         
+
     }
 
     .search__text--notice {
@@ -171,21 +177,21 @@
     .search__form>form {
         display: flex;
         flex-direction: column;
-        
-         gap: 12px;
+
+        gap: 12px;
 
     }
 
     .search__input,
-.search__button {
-    flex-shrink: 0;
-}
+    .search__button {
+        flex-shrink: 0;
+    }
 
     .search__input {
         flex: unset;
         height: 56px;
         border-radius: 50px;
-        padding:  0 24px;
+        padding: 0 24px;
         border: 1px solid #1A1B22;
         box-sizing: border-box;
     }

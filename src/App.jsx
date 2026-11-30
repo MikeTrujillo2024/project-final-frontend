@@ -12,7 +12,9 @@ function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [user, setUser] = useState(null);
 
-  const [isCheckingToken, setIsCheckingToken] = useState(true);
+  const [isCheckingToken, setIsCheckingToken] = useState(
+  () => Boolean(getToken())
+);
 
   //usamos para mostrar los datos guardados
   const [savedArticles, setSavedArticles] = useState([]);
@@ -23,21 +25,22 @@ function App() {
   const [articles, setArticles] = useState([]);
   //estado que indique si el usuario ya realizó una búsqueda.
   const [hasSearched, setHasSearched] = useState(false);
+  // estado para actualizar el contador de tarjetas
+  const [searchId, setSearchId] = useState(0);
 
   //controlar preloader
   const [isLoading, setIsLoading] = useState(false);
 
   //Este estado guardará el mensaje que queremos mostrar cuando falle la petición.
   const [error, setError] = useState("");
+//este estado es mostrar error en los articulos
+  const [articleError, setArticleError] = useState("");
 
   // verificar si el token es valido
   useEffect(() => {
     const token = getToken();
 
-    if(!token){
-      setIsCheckingToken(false);
-      return;
-    }
+    if (!token) return;
 
       getCurrentUser(token)
         .then((response) => {
@@ -61,6 +64,8 @@ function App() {
 
 //buscamos por searchForm
   const handleSearch = async (keyword) => {
+     setSearchId((prev) => prev + 1);
+
     setHasSearched(true);
     setSearchKeyword(keyword);
     setError("");
@@ -87,6 +92,7 @@ function App() {
 
   // handler para guardar articulos
   const handleSaveArticle = async (article) => {
+    setArticleError("");
     //debemos saber si ya esta guardado en la card
     const alreadySaved = savedArticles.some(
       (savedArticle) => savedArticle.link === article.url,
@@ -109,12 +115,14 @@ function App() {
         setSavedArticles((prevArticles) => [...prevArticles, response.data]);
       } catch (error) {
         console.error("Error al guardar:", error.message);
+         setArticleError("No se pudo guardar el artículo. Inténtalo nuevamente.");
       }
     }
   };
 
   //handler para eliminar articulo
   const handleRemoveArticle = async (article) => {
+    setArticleError("");
     const token = getToken();
     try {
       await deleteArticle(article._id, token);
@@ -126,6 +134,7 @@ function App() {
       );
     } catch (error) {
       console.error("Error al eliminar:", error.message);
+      setArticleError("No se pudo eliminar el artículo. Inténtalo nuevamente.");
     }
   };
 
@@ -154,6 +163,7 @@ function App() {
               isLoading={isLoading}
               error={error}
               onSearch={handleSearch}
+               searchId={searchId}
             />
           }
         />
@@ -170,6 +180,11 @@ function App() {
           }
         />
       </Routes>
+      {articleError && (
+        <div className="article-error" role="alert">
+          {articleError}
+        </div>
+      )}
     </CurrentUserContext.Provider>
   );
 }
