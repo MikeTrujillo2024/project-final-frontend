@@ -135,8 +135,8 @@
 .popup__tooltip {
     width: 220px;
     position: absolute;
-    left: 40%;
-    top: 1px;
+    right: -35%;
+    top: 60%;
     background: #d62121;
     padding: 12px;
     border-radius: 8px;
@@ -203,24 +203,29 @@
     outline-offset: 3px;
 }
 
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 768px) {
+    .popup__cross {
+        width: 24px;
+        height: 24px;
+    }
 
-     .popup__cross {
-    width: 24px;
-    height: 24px;
-  }
+    .popup__cancel {
+        font-size: 24px;
+        top: -50px;
+        right: 6px;
+    }
 
-     .popup__cancel {
-    font-size: 24px;
-    top: -50px;
-    right: 6px;
-  }
+    .popup__tooltip {
+        position: relative;
+        left: 10%;
+        top: 20px;
+        right: auto;
+    }
 
     .popup__content {
         width: 100%;
         padding: 0 16px;
     }
-
 
 
 }
