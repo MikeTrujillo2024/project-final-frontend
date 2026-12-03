@@ -56,9 +56,10 @@
     
     .about__text-wrapper {
         position: relative;
-        width: 424px;
+        width: 100%;
         height: auto;
         text-align: justify;
+        padding: 10px;
     }
 
     .about__image {

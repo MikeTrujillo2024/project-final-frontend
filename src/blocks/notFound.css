@@ -1,0 +1,32 @@
+.not-found {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 86px;
+    background: #f9fafa
+}
+
+.not-found__title {
+    width: 100%;
+    max-width: 356px;
+    height: 30px;
+    font-family: "Roboto", Arial, sans-serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 30px;
+    text-align: center;
+}
+
+.not-found__description {
+    width: 100%;
+    max-width: 356px;
+    height: 48px;
+    font-size: 18px;
+    font-family: "Roboto", Arial, sans-serif;
+    font-weight: 400;
+    line-height: 18px;
+    text-align: center;
+}

@@ -1,14 +1,25 @@
 body {
   margin: 0;
   color: #1A1B22;
-  font-family: 'Roboto Slab';
+  font-family: "Roboto Slab", "Times New Roman", serif;
   font-size: 20px;
   line-height: 24px;
-  
+  max-width: 1920px;
 }
 
-/* #root{
-  position: relative;
-  display: flex;
-  flex-direction: column;
-} */
+.article-error {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  max-width: 350px;
+  padding: 16px 20px;
+  background-color: #fff;
+  color: #d93025;
+  border: 1px solid #d93025;
+  border-radius: 8px;
+  font-family: "Roboto", sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  box-sizing: border-box;
+}

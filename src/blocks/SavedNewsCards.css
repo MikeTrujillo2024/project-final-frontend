@@ -1,0 +1,130 @@
+.cards_saved {
+    width: 100%;
+    position: relative;
+    top: 80px;
+    border: 1px solid #E2E2E2;
+    height: auto;
+    padding: 0 104px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background: #F5F6F7;
+}
+
+.cards__card-list_saved {
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    padding: 100px 0;
+}
+
+.cards__wrapper_saved {
+    width: 100%;
+    height: 40px;
+    position: absolute;
+    display: flex;
+    justify-content: space-between;
+    padding: 24px 33px 0 33px;
+    box-sizing: border-box;
+}
+
+.cards__tag {
+    width: 87px;
+    height: 40px;
+    background: #FFF;
+    color: #000;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.cards__tag-text {
+    position: relative;
+    font-family: "Roboto Slab", "Times New Roman", serif;
+    font-size: 14px;
+    margin: auto;
+}
+
+.cards__wrapper-trash {
+    width: 40px;
+    height: 40px;
+}
+
+.cards__button-remove {
+    width: 40px;
+    height: 40px;
+    background: url("../images/trash.svg");
+    background-repeat: no-repeat;
+    background-color: #fff;
+    background-position: center;
+    background-size: auto;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+}
+
+.cards__tooltip_saved {
+    display: none;
+    position: absolute;
+    background: #c52121;
+    width: 159px;
+    height: 40px;
+    right: 75px;
+    border-radius: 10px;
+    top: 24px;
+    justify-content: center;
+    align-items: center;
+    font-family: "Roboto", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.cards__wrapper-trash:hover .cards__tooltip_saved {
+    display: flex;
+}
+
+/* Tablet */
+@media screen and (max-width: 768px) {
+    .cards__card-list_saved {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+    
+    .cards__date {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+}
+/* Móvil y pantallas pequeñas */
+@media screen and (max-width: 600px) {
+    .cards__card-list_saved {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        justify-items: center;
+    }
+
+}
+/* Móvil */
+@media screen and (max-width: 480px) {
+    .cards__card-list_saved {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        justify-items: center;
+    }
+
+    .cards__link-image {
+        display: block;
+        width: 100%;
+    }
+
+    .cards_saved {
+        padding: 0 16px;
+    }
+}

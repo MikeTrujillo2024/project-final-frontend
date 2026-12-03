@@ -1,7 +1,7 @@
-import imageMike from "../../images/mike.jpg";
+import imageMike from "../../../images/mike.jpg";
 export default function About() {
   return (
-    <div className="about">
+    <section  className="about">
       <div className="about__image-wrapper">
         <img src={imageMike} alt="Imagen del autor" className="about__image" />
       </div>
@@ -26,6 +26,6 @@ export default function About() {
           aprender y construir cosas nuevas.
         </p>
       </div>
-    </div>
+    </section>
   );
 }
